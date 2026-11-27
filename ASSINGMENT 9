@@ -1,0 +1,68 @@
+#include <iostream>
+#include <string>
+using namespace std;
+
+
+class Vehicle {
+protected:
+    string regNumber;
+    string brand;
+public:
+    void getCommonData() {
+        cout << "Enter Registration Number: ";
+        cin >> regNumber;
+        cout << "Enter Brand Name: ";
+        cin >> brand;
+    }
+    void showCommonData() {
+        cout << "Reg Number: " << regNumber << " | Brand: " << brand;
+    }
+};
+
+
+class Car : public Vehicle {
+    int seats;
+public:
+    void getCarData() {
+        getCommonData(); 
+        cout << "Enter Seating Capacity: ";
+        cin >> seats;
+    }
+    void showCarData() {
+        showCommonData();
+        cout << " | Type: Car | Seats: " << seats << endl;
+    }
+};
+
+
+class Truck : public Vehicle {
+    float loadCapacity;
+public:
+    void getTruckData() {
+        getCommonData(); 
+        cout << "Enter Load Capacity (in tons): ";
+        cin >> loadCapacity;
+    }
+    void showTruckData() {
+        showCommonData();
+        cout << " | Type: Truck | Max Load: " << loadCapacity << " tons" << endl;
+    }
+};
+
+int main() {
+    Car c;
+    Truck t;
+
+    cout << "--- Enter Car Details ---\n";
+    c.getCarData();
+
+    cout << "\n--- Enter Truck Details ---\n";
+    t.getTruckData();
+
+    cout << "\n=== Transport System Records ===\n";
+    c.showCarData();
+    t.showTruckData();
+
+    return 0;
+}
+
