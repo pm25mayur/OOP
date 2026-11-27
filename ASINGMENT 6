@@ -1,0 +1,50 @@
+#include <iostream>
+#include <string>
+
+using namespace std;
+
+class Employee {
+private:
+    int employeeID;
+    string name;
+
+public:
+    
+    Employee(int id, string empName) {
+        employeeID = id;
+        name = empName;
+        cout << "[Created] Employee Record for " << name 
+             << " (ID: " << employeeID << ") initialized in memory." << endl;
+    }
+
+    
+    void processRecruitmentData() {
+        cout << "[Processing] Verifying recruitment documents for " << name << "..." << endl;
+    }
+
+    
+    ~Employee() {
+        cout << "[Removed] Employee Record for " << name 
+             << " (ID: " << employeeID << ") automatically cleared from memory." << endl;
+    }
+};
+
+int main() {
+    cout << "--- HR Recruitment Batch Started ---\n" << endl;
+
+    
+    {
+        Employee tempEmp1(101, "MAYUR ");
+        tempEmp1.processRecruitmentData();
+        
+        cout << endl;
+        
+        Employee tempEmp2(102, "kalyankar");
+        tempEmp2.processRecruitmentData();
+        
+        cout << "\n--- Processing block ending ---" << endl;
+    } 
+
+    cout << "\n--- HR Recruitment Batch Completed ---" << endl;
+    return 0;
+}
