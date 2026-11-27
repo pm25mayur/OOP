@@ -1,0 +1,68 @@
+#include <iostream>
+#include <string>
+
+using namespace std;
+
+
+class Person {
+protected:
+    string name;
+    int age;
+    string contact;
+
+public:
+    void getPersonDetails() {
+        cout << "Enter Name: ";
+        getline(cin, name);
+        cout << "Enter Age: ";
+        cin >> age;
+        cin.ignore(); 
+        cout << "Enter Contact Number: ";
+        getline(cin, contact);
+    }
+
+    void displayPersonDetails() {
+        cout << "Name: " << name << endl;
+        cout << "Age: " << age << endl;
+        cout << "Contact: " << contact << endl;
+    }
+};
+
+
+class Student : public Person {
+private:
+    int rollNumber;
+    string branch;
+
+public:
+    void getStudentDetails() {
+        
+        getPersonDetails(); 
+        
+        cout << "Enter Roll Number: ";
+        cin >> rollNumber;
+        cin.ignore(); 
+        cout << "Enter Branch (e.g., CSE, Mech, IT): ";
+        getline(cin, branch);
+    }
+
+    void displayStudentDetails() {
+        cout << "\n--- Student Record ---" << endl;
+        
+        displayPersonDetails(); 
+        
+        cout << "Roll Number: " << rollNumber << endl;
+        cout << "Branch: " << branch << endl;
+    }
+};
+
+int main() {
+    
+    Student s1;
+
+    cout << "Enter Student Information:\n";
+    s1.getStudentDetails();
+    s1.displayStudentDetails();
+
+    return 0;
+}
