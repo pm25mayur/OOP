@@ -1,0 +1,32 @@
+#include <iostream>
+#include <string>
+
+using namespace std;
+
+template <typename T>
+void swapValues(T &a, T &b) {
+    T temp = a;
+    a = b;
+    b = temp;
+}
+
+int main() {
+    
+    int empID1 = 101, empID2 = 205;
+    cout << "Before Swap - Employee IDs: " << empID1 << ", " << empID2 << endl;
+    swapValues(empID1, empID2);
+    cout << "After Swap  - Employee IDs: " << empID1 << ", " << empID2 << endl << endl;
+
+    
+    string room1 = "A-102", room2 = "B-304";
+    cout << "Before Swap - Room Numbers: " << room1 << ", " << room2 << endl;
+    swapValues(room1, room2);
+    cout << "After Swap  - Room Numbers: " << room1 << ", " << room2 << endl << endl;
+
+    
+    char priority1 = 'H', priority2 = 'L';
+    cout << "Before Swap - Priorities: " << priority1 << ", " << priority2 << endl;
+    swapValues(priority1, priority2);
+    cout << "After Swap  - Priorities: " << priority1 << ", " << priority2 << endl;
+
+    return 0;
